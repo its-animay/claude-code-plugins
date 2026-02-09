@@ -1,49 +1,50 @@
-# Claude Code Plugins
+# Animay Plugins — Claude Marketplace
 
-A marketplace of plugins for [Claude Code](https://claude.ai/code) CLI.
+A plugin marketplace for Claude Code and Claude Cowork.
 
-## Plugins
-
-### Security Linter
-
-A PreToolUse hook that intercepts every Write/Edit operation and scans for security vulnerabilities before code reaches disk.
-
-**Detects**: `eval()`, `new Function()`, hardcoded API keys, secrets/passwords, Bearer tokens, AWS credentials, `innerHTML` XSS vectors, inline private keys, GitHub tokens.
-
-**Behavior**: Errors block the write with detailed explanations. Warnings (like `dangerouslySetInnerHTML`) allow the write but inject advisory context.
-
-### Project Context Manager
-
-A skill + agent plugin that reads your project's architecture documentation and enforces those rules on every code change.
-
-**Components**:
-- `/project-context` skill — scans README.md, architecture.md, and related docs to extract conventions
-- `architecture-reviewer` agent — performs deep, read-only architectural compliance review
-- SessionStart hook — auto-loads project context when Claude launches
-
-## Installation
-
-### Add this marketplace
-
-```
-/plugin marketplace add YOUR_GITHUB_USERNAME/claude-code-plugins
-```
-
-### Install a plugin
-
-```
-/plugin install security-linter@claude-code-plugins
-/plugin install project-context-manager@claude-code-plugins
-```
-
-### Local development
+## Quick Install
 
 ```bash
-claude --plugin-dir ./security-linter
-claude --plugin-dir ./project-context-manager
+# Step 1: Add this marketplace
+/plugin marketplace add its-animay/claude-code-plugins
+
+# Step 2: Install any plugin
+/plugin install security-linter@animay-plugins
+/plugin install project-context-manager@animay-plugins
+/plugin install document-automation@animay-plugins
 ```
+
+## Available Plugins
+
+### Security Linter (Claude Code)
+
+Pre-tool-use hook that automatically blocks writes containing `eval()`, hardcoded API keys, innerHTML, AWS credentials, private keys, GitHub tokens, and other security vulnerabilities.
+
+- **Repo:** [its-animay/claude-security-linter](https://github.com/its-animay/claude-security-linter)
+- **Platform:** Claude Code
+- **Trigger:** Automatic on every Write/Edit
+
+### Project Context Manager (Claude Code)
+
+Scans your project's architecture documentation and enforces those rules on every code change. Includes a `/project-context` skill, an architecture-reviewer agent, and a SessionStart hook.
+
+- **Repo:** [its-animay/claude-project-context-manager](https://github.com/its-animay/claude-project-context-manager)
+- **Platform:** Claude Code
+- **Trigger:** `/project-context` + automatic on Write/Edit
+
+### Document Automation (Claude Cowork)
+
+Automate document creation with 6 slash commands: reports, proposals, meeting notes, spreadsheets, presentations, and templates. Integrates with Google Drive, Notion, Slack, and Microsoft 365.
+
+- **Repo:** [its-animay/claude-document-automation](https://github.com/its-animay/claude-document-automation)
+- **Platform:** Claude Cowork
+- **Commands:** `/docs:report`, `/docs:proposal`, `/docs:meeting-notes`, `/docs:spreadsheet`, `/docs:presentation`, `/docs:template`
+
+## How It Works
+
+This repository is a **plugin marketplace** — it doesn't contain plugin code directly. Instead, its `marketplace.json` points to the individual plugin repositories on GitHub. When you run `/plugin install`, Claude fetches the plugin from its source repo.
 
 ## Requirements
 
-- Claude Code CLI
-- Node.js >= 14 (for the security linter hook)
+- Claude Code CLI or Claude Cowork
+- Node.js >= 14 (for the security linter hook only)

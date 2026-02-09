@@ -1,19 +1,61 @@
 {
-  "name": "claude-code-plugins",
-  "description": "A collection of Claude Code plugins: Security Linter and Project Context Manager.",
-  "version": "1.0.0",
+  "name": "animay-plugins",
+  "owner": {
+    "name": "Animay Tiwari",
+    "email": "animaytiwari321@gmail.com"
+  },
+  "metadata": {
+    "description": "Security, architecture, and document automation plugins for Claude Code and Claude Cowork.",
+    "version": "1.0.0"
+  },
   "plugins": [
     {
       "name": "security-linter",
-      "path": "./security-linter",
-      "description": "Pre-tool-use hook that blocks writes containing eval(), hardcoded API keys, innerHTML, and other security vulnerabilities.",
-      "version": "1.0.0"
+      "source": {
+        "source": "github",
+        "repo": "its-animay/claude-security-linter"
+      },
+      "description": "Pre-tool-use hook that blocks writes containing eval(), hardcoded API keys, innerHTML, AWS credentials, and other security vulnerabilities.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Animay Tiwari"
+      },
+      "repository": "https://github.com/its-animay/claude-security-linter",
+      "license": "MIT",
+      "keywords": ["security", "linter", "eval", "api-keys", "xss"],
+      "category": "security"
     },
     {
       "name": "project-context-manager",
-      "path": "./project-context-manager",
-      "description": "Scans README.md and architecture.md to enforce project conventions and architectural rules on every write.",
-      "version": "1.0.0"
+      "source": {
+        "source": "github",
+        "repo": "its-animay/claude-project-context-manager"
+      },
+      "description": "Scans README.md and architecture docs to enforce project conventions and architectural rules on every write.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Animay Tiwari"
+      },
+      "repository": "https://github.com/its-animay/claude-project-context-manager",
+      "license": "MIT",
+      "keywords": ["architecture", "conventions", "context", "enforcement"],
+      "category": "productivity"
+    },
+    {
+      "name": "document-automation",
+      "source": {
+        "source": "github",
+        "repo": "its-animay/claude-document-automation"
+      },
+      "description": "Automate document creation — reports, proposals, meeting notes, spreadsheets, and presentations from raw inputs and templates.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Animay Tiwari"
+      },
+      "repository": "https://github.com/its-animay/claude-document-automation",
+      "license": "MIT",
+      "keywords": ["documents", "reports", "proposals", "meetings", "spreadsheets", "presentations"],
+      "category": "productivity"
     }
   ]
 }

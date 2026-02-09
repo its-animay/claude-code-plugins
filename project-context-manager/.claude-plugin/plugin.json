@@ -1,9 +1,0 @@
-{
-  "name": "project-context-manager",
-  "version": "1.0.0",
-  "description": "Scans README.md and architecture.md to enforce project conventions and architectural rules on every write request. Provides a /project-context skill and an Architecture Reviewer agent.",
-  "author": {
-    "name": "Plugin Author"
-  },
-  "keywords": ["architecture", "conventions", "context", "enforcement"]
-}
