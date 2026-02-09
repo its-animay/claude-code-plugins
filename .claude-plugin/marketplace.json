@@ -1,0 +1,19 @@
+{
+  "name": "claude-code-plugins",
+  "description": "A collection of Claude Code plugins: Security Linter and Project Context Manager.",
+  "version": "1.0.0",
+  "plugins": [
+    {
+      "name": "security-linter",
+      "path": "./security-linter",
+      "description": "Pre-tool-use hook that blocks writes containing eval(), hardcoded API keys, innerHTML, and other security vulnerabilities.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "project-context-manager",
+      "path": "./project-context-manager",
+      "description": "Scans README.md and architecture.md to enforce project conventions and architectural rules on every write.",
+      "version": "1.0.0"
+    }
+  ]
+}
